@@ -1,0 +1,20 @@
+# Runs before every commit. A failure here blocks the commit (CLAUDE.md: no secrets, clean code).
+
+# 1. Secret scan of staged changes. gitleaks is required, not optional.
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "✗ gitleaks is not installed, so secrets cannot be checked."
+  echo "  Windows: winget install gitleaks   macOS: brew install gitleaks"
+  exit 1
+fi
+gitleaks git --staged --redact --no-banner --config .gitleaks.toml || {
+  echo "✗ Possible secret in staged changes. Remove it; never commit keys."
+  exit 1
+}
+
+# 2. Lint + format check on staged files.
+pnpm exec lint-staged
+
+# 3. Database rules (RLS + SECURITY DEFINER) if migrations changed.
+if git diff --cached --name-only | grep -q '^supabase/'; then
+  pnpm check:rls
+fi

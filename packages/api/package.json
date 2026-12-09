@@ -1,0 +1,16 @@
+{
+  "name": "@yaarlo/api",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Typed Supabase client and zod schemas shared with Edge Functions.",
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "sideEffects": false,
+  "scripts": {
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  }
+}

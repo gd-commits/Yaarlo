@@ -1,0 +1,46 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+build/
+.expo/
+web-build/
+expo-env.d.ts
+*.tsbuildinfo
+coverage/
+.next/
+.vercel/
+
+# generated native folders (Expo CNG) — never edit by hand
+apps/mobile/ios/
+apps/mobile/android/
+.kotlin/
+
+# secrets — NEVER commit. Only .env.example is tracked.
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p8
+*.p12
+*.pem
+*.key
+*.mobileprovision
+google-services.json
+GoogleService-Info.plist
+service-account*.json
+credentials.json
+
+# supabase local state
+supabase/.branches/
+supabase/.temp/
+
+# editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.claude/settings.local.json
+npm-debug.*
+.metro-health-check*

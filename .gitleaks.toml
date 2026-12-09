@@ -1,0 +1,33 @@
+title = "Yaarlo gitleaks config"
+
+# Start from gitleaks' built-in rules (AWS, GCP, GitHub, Stripe, private keys, JWTs, ...).
+[extend]
+useDefault = true
+
+[[rules]]
+id = "supabase-secret-key"
+description = "Supabase secret API key (sb_secret_...) — server only, never in git"
+regex = '''sb_secret_[A-Za-z0-9_\-]{16,}'''
+keywords = ["sb_secret_"]
+
+[[rules]]
+id = "supabase-service-role-jwt"
+description = "Legacy Supabase service_role JWT"
+regex = '''eyJ[A-Za-z0-9_\-]{10,}\.eyJ[A-Za-z0-9_\-]*c2VydmljZV9yb2xl[A-Za-z0-9_\-]*\.[A-Za-z0-9_\-]+'''
+keywords = ["eyj"]
+
+[[rules]]
+id = "razorpay-key-secret"
+description = "Razorpay key secret"
+regex = '''(?i)razorpay[_\-\s]*(?:key[_\-\s]*)?secret['"\s:=]+[A-Za-z0-9]{20,}'''
+keywords = ["razorpay"]
+
+[[rules]]
+id = "revenuecat-secret-key"
+description = "RevenueCat secret API key"
+regex = '''sk_[A-Za-z0-9]{24,}'''
+keywords = ["sk_"]
+
+[allowlist]
+description = "Placeholders in the example env file are not secrets"
+paths = ['''\.env\.example$''', '''pnpm-lock\.yaml$''']

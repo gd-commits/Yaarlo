@@ -1,0 +1,13 @@
+{
+  "name": "@yaarlo/crypto",
+  "version": "0.0.0",
+  "private": true,
+  "description": "All Yaarlo cryptography. Built only on react-native-libsodium. Implemented in Phase 1.",
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "sideEffects": false,
+  "scripts": {
+    "typecheck": "tsc -p ."
+  }
+}

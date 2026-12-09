@@ -1,0 +1,13 @@
+{
+  "name": "@yaarlo/ui",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Glow theme design tokens and shared components.",
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "sideEffects": false,
+  "scripts": {
+    "typecheck": "tsc -p ."
+  }
+}
