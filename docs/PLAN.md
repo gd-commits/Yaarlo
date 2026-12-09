@@ -1,6 +1,6 @@
 # Yaarlo — Phased Build Plan (v2)
 
-Status: **v2 draft, 2026-12-10, awaiting owner approval.** Phase 0 is done and on GitHub with CI green.
+Status: **v2 approved by owner, 2026-12-10.** Phase 0 is done and on GitHub with CI green.
 v2 folds in the "Encrypted Hangout Loop" product direction and adds items v1 missed.
 Source of truth for rules: `CLAUDE.md`. If anything here conflicts with `CLAUDE.md`, `CLAUDE.md` wins.
 
@@ -201,13 +201,13 @@ Sign in with Apple, StoreKit, APNs through the existing adapters; Apple associat
 | ₹ glyph fallback font                                     | Outfit has no rupee sign                               |
 | DPDP Act, backups/PITR, abuse limits, performance budget  | Launch readiness items missing from v1                 |
 
-## 4. Open decisions for the owner
+## 4. Owner decisions on v2 (recorded 2026-12-10)
 
-- **D1 — Friend radar:** leave out (recommended), or add later as opt-in, per-group, time-limited (e.g. "share my area for 2 hours"), foreground-only, encrypted, coarse area?
-- **D2 — Staging project:** create a second free Supabase project named `yaarlo-staging` (recommended).
-- **D3 — Analytics:** none at launch (recommended), or privacy-preserving counts only with no personal data?
-- **D4 — GitHub environment name** holding `EXPO_TOKEN` ("E" or renamed, e.g. "eas").
-- **D5 — Prototype tool:** build the Phase 1 prototype here as a design artifact (recommended), or in Figma.
+- **D1 — Friend radar:** left out. Plans keep area auras; no friend location sharing at launch.
+- **D2 — Staging project:** yes. A second Supabase project `yaarlo-staging` is created at the start of Phase 2 work; the current project is production.
+- **D3 — Analytics:** none at launch.
+- **D4 — GitHub environment for `EXPO_TOKEN`:** still open — owner confirms the environment name before the first EAS build workflow.
+- **D5 — Prototype tool:** Phase 1 prototype is built here as a design artifact, not in Figma.
 
 ## 5. Owner decisions recorded (2026-12-09)
 
