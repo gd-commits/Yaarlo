@@ -1,73 +1,77 @@
-import { radii, spacing, typography } from '@yaarlo/ui';
-import { StyleSheet, Text, View } from 'react-native';
+import { Link } from 'expo-router';
+import { Avatar, Button, PrivacyNote, YText, layout, spacing, useTheme } from '@yaarlo/ui';
+import { View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { useThemeColors } from '@/theme/use-theme';
-
-const FEATURES = ['Split money', 'Private chat', 'Plans', 'Streaks'] as const;
-
-/** Phase 0 shell. Replaced by the welcome + sign-in flow in Phase 1. */
+/** Pre-Phase 2 welcome. Replaced by sign-in, the 18+ gate and the key-forge flow in Phase 2. */
 export default function Welcome() {
-  const c = useThemeColors();
+  const theme = useTheme();
 
   return (
-    <SafeAreaView style={[styles.root, { backgroundColor: c.background }]}>
-      <View style={styles.hero}>
-        <Animated.View entering={FadeInDown.duration(500)} style={styles.wordmarkRow}>
-          <Text accessibilityRole="header" style={[typography.display, { color: c.text }]}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: theme.background }}>
+      <View
+        style={{
+          flex: 1,
+          paddingHorizontal: layout.screenMargin,
+          justifyContent: 'center',
+          gap: spacing.xl,
+        }}
+      >
+        <Animated.View
+          entering={FadeInDown.duration(500)}
+          style={{ flexDirection: 'row', alignItems: 'flex-end', gap: spacing.xs }}
+        >
+          <YText variant="largeTitle" accessibilityRole="header">
             yaarlo
-          </Text>
-          <View style={[styles.glowDot, { backgroundColor: c.accent, shadowColor: c.accent }]} />
+          </YText>
+          <View
+            style={{
+              width: 10,
+              height: 10,
+              borderRadius: 5,
+              marginBottom: 10,
+              backgroundColor: theme.accent,
+            }}
+          />
         </Animated.View>
 
-        <Animated.Text
-          entering={FadeInDown.delay(120).duration(500)}
-          style={[typography.body, styles.tagline, { color: c.textMuted }]}
-        >
-          Split, chat, plan and keep streaks with your people.
-        </Animated.Text>
+        <Animated.View entering={FadeInDown.delay(120).duration(500)} style={{ gap: spacing.sm }}>
+          <YText variant="title2">
+            Plan the trip, split everything, never chase a friend again.
+          </YText>
+          <YText variant="callout" tone="muted">
+            Unlimited splitting, friendly reminders and one-tap UPI settle-up, in rooms only your
+            group can read.
+          </YText>
+        </Animated.View>
 
-        <Animated.View entering={FadeInDown.delay(240).duration(500)} style={styles.pills}>
-          {FEATURES.map((f) => (
-            <View
-              key={f}
-              style={[styles.pill, { backgroundColor: c.surface, borderColor: c.border }]}
-            >
-              <Text style={[typography.label, { color: c.text }]}>{f}</Text>
-            </View>
-          ))}
+        <Animated.View
+          entering={FadeInDown.delay(240).duration(500)}
+          style={{ flexDirection: 'row', gap: spacing.sm }}
+        >
+          <Avatar illustration="a" label="Friend" size={44} />
+          <Avatar illustration="b" label="Friend" size={44} />
+          <Avatar illustration="c" label="Friend" size={44} />
+          <Avatar illustration="d" label="Friend" size={44} />
+          <Avatar illustration="f" label="Friend" size={44} />
         </Animated.View>
       </View>
 
-      <Text style={[typography.caption, styles.footer, { color: c.textMuted }]}>
-        Private by design · End-to-end encrypted
-      </Text>
+      <View
+        style={{
+          paddingHorizontal: layout.screenMargin,
+          paddingBottom: spacing.lg,
+          gap: spacing.lg,
+        }}
+      >
+        <PrivacyNote>End-to-end encrypted. Yaarlo can't read your rooms or your bills.</PrivacyNote>
+        {__DEV__ ? (
+          <Link href="/gallery" asChild>
+            <Button label="Open component gallery (dev only)" variant="secondary" fullWidth />
+          </Link>
+        ) : null}
+      </View>
     </SafeAreaView>
   );
 }
-
-const styles = StyleSheet.create({
-  root: { flex: 1, paddingHorizontal: spacing.xl },
-  hero: { flex: 1, justifyContent: 'center', gap: spacing.lg },
-  wordmarkRow: { flexDirection: 'row', alignItems: 'flex-end', gap: spacing.xs },
-  glowDot: {
-    width: 12,
-    height: 12,
-    borderRadius: radii.pill,
-    marginBottom: 12,
-    shadowOpacity: 0.9,
-    shadowRadius: 12,
-    shadowOffset: { width: 0, height: 0 },
-    elevation: 8,
-  },
-  tagline: { maxWidth: 300 },
-  pills: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, marginTop: spacing.sm },
-  pill: {
-    paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.sm,
-    borderRadius: radii.pill,
-    borderWidth: StyleSheet.hairlineWidth,
-  },
-  footer: { textAlign: 'center', paddingBottom: spacing.lg },
-});
